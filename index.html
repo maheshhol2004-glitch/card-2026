@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The only good thing about 2026 is...</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e8e2d9;
+      font-family: 'Fredoka', sans-serif;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 380px;
+      min-height: 560px;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.18);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.6s ease, opacity 0.4s ease;
+    }
+
+    /* PAGE 1: Front Cover */
+    #page1 {
+      background: #f5ebd6;
+      color: #2c6e91;
+    }
+    .script {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.2rem;
+      color: #2c6e91;
+      line-height: 1.2;
+    }
+    .good {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #e62e4d;
+      letter-spacing: 2px;
+      line-height: 1.05;
+      margin: 6px 0;
+    }
+    .year {
+      font-size: 4.5rem;
+      font-weight: 700;
+      color: #1f7a8c;
+      line-height: 1;
+      margin: 4px 0;
+    }
+    .is-text {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #e62e4d;
+      margin-top: 6px;
+    }
+    .doodles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-size: 1.5rem;
+      opacity: 0.85;
+    }
+    .doodles span { position: absolute; }
+
+    .open-btn {
+      margin-top: 28px;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      color: #fff;
+      background: #e62e4d;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(230,46,77,0.35);
+      transition: transform 0.2s;
+      z-index: 2;
+    }
+    .open-btn:active { transform: scale(0.95); }
+
+    /* PAGE 2: Inside Mirror Card */
+    #page2 {
+      background: #f8cbd3;
+      display: none;
+    }
+    .you-title {
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: #e62e4d;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+    .mirror-frame {
+      width: 100%;
+      height: 310px;
+      border-radius: 14px;
+      background: #222;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.4);
+      border: 4px solid #fff;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1); /* Mirror effect */
+    }
+    .cam-status {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+      padding: 16px;
+      text-align: center;
+    }
+    .sweet-note {
+      margin-top: 18px;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: #c9203d;
+      font-weight: 600;
+    }
+    .timer {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #8a2335;
+      opacity: 0.8;
+    }
+
+    /* EXPIRED STATE */
+    #expired {
+      background: #2b2b2b;
+      color: #fff;
+      display: none;
+    }
+    #expired h2 { font-size: 2rem; margin-bottom: 12px; color: #ff6b81; }
+    #expired p { font-size: 1rem; opacity: 0.85; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div id="page1" class="card">
+    <div class="doodles">
+      <span style="top:18px; left:24px;">✨</span>
+      <span style="top:28px; right:30px;">🎉</span>
+      <span style="top:110px; left:18px;">❤️</span>
+      <span style="bottom:120px; right:20px;">⭐</span>
+      <span style="bottom:40px; left:26px;">🎊</span>
+      <span style="bottom:28px; right:32px;">💙</span>
+    </div>
+    <div class="script">The only</div>
+    <div class="good">GOOD</div>
+    <div class="script">thing about</div>
+    <div class="year">2026</div>
+    <div class="is-text">is...</div>
+    <button class="open-btn" onclick="openCard()">Open Card →</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="card">
+    <div class="you-title">YOU!</div>
+    <div class="mirror-frame">
+      <video id="mirrorVideo" autoplay playsinline muted></video>
+      <div id="camStatus" class="cam-status">Opening mirror...</div>
+    </div>
+    <p class="sweet-note">
+      You're the best thing to have ever happened to me.<br>
+      Thank you for existing.
+    </p>
+    <div id="timerText" class="timer"></div>
+  </div>
+
+  <!-- EXPIRED PAGE -->
+  <div id="expired" class="card">
+    <h2>This card has expired 💌</h2>
+    <p>This secret link self-destructed after 60 minutes.</p>
+  </div>
+
+  <script>
+    const EXPIRE_MINUTES = 60;
+    const params = new URLSearchParams(window.location.search);
+    let exp = Number(params.get('exp'));
+
+    // If no expiry in URL yet, generate one 60 minutes from now and update URL
+    if (!exp) {
+      exp = Date.now() + EXPIRE_MINUTES * 60 * 1000;
+      const newUrl = ${window.location.pathname}?exp=${exp};
+      window.history.replaceState({}, '', newUrl);
+    }
+
+    function isExpired() {
+      return Date.now() > exp;
+    }
+
+    function showExpired() {
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'none';
+      document.getElementById('expired').style.display = 'flex';
+      const video = document.getElementById('mirrorVideo');
+      if (video.srcObject) {
+        video.srcObject.getTracks().forEach(t => t.stop());
+      }
+    }
+
+    if (isExpired()) {
+      showExpired();
+    } else {
+      setInterval(() => {
+        if (isExpired()) {
+          showExpired();
+        } else {
+          const remaining = Math.max(0, Math.floor((exp - Date.now()) / 1000));
+          const mins = Math.floor(remaining / 60);
+          const secs = remaining % 60;
+          document.getElementById('timerText').textContent =
+            Link expires in ${mins}m ${secs.toString().padStart(2, '0')}s;
+        }
+      }, 1000);
+    }
+
+    async function openCard() {
+      if (isExpired()) {
+        showExpired();
+        return;
+      }
+
+      document.getElementById('page1').style.display = 'none';
+      document.getElementById('page2').style.display = 'flex';
+
+      const video = document.getElementById('mirrorVideo');
+      const status = document.getElementById('camStatus');
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user' },
+          audio: false
+        });
+        video.srcObject = stream;
+        status.style.display = 'none';
+      } catch (err) {
+        status.textContent = 'Please allow camera access to see the surprise! ❤️';
+      }
+    }
+  </script>
+</body>
+</html>
